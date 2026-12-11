@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = "Início";
+}
+
+<div class="p-5 mb-4 bg-light rounded-3">
+    <h1 class="display-6">Sistema de Biblioteca</h1>
+    <p class="lead">
+        Cadastro de <strong>Autores</strong> (1) e seus <strong>Livros</strong> (N) —
+        ASP.NET Core MVC + API REST + EF Core + PostgreSQL.
+    </p>
+    <a class="btn btn-primary me-2" asp-controller="Autores" asp-action="Index">Gerenciar Autores</a>
+    <a class="btn btn-outline-primary me-2" asp-controller="Livros" asp-action="Index">Gerenciar Livros</a>
+    <a class="btn btn-outline-secondary" href="/swagger" target="_blank">Testar API (Swagger)</a>
+</div>

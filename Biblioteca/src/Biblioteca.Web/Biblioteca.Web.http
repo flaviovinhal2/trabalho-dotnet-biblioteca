@@ -1,0 +1,84 @@
+@host = http://localhost:5080
+
+### ===================== AUTORES (entidade pai) =====================
+
+### Listar autores
+GET {{host}}/api/autores
+Accept: application/json
+
+### Criar autor (201 Created)
+POST {{host}}/api/autores
+Content-Type: application/json
+
+{
+  "nome": "Machado de Assis",
+  "nacionalidade": "Brasileira",
+  "dataNascimento": "1839-06-21",
+  "email": "machado@academia.org.br"
+}
+
+### Atualizar autor
+PUT {{host}}/api/autores/1
+Content-Type: application/json
+
+{
+  "nome": "Joaquim Maria Machado de Assis",
+  "nacionalidade": "Brasileira",
+  "dataNascimento": "1839-06-21",
+  "email": "machado@academia.org.br"
+}
+
+### ===================== LIVROS (entidade filha) =====================
+
+### Listar livros
+GET {{host}}/api/livros
+Accept: application/json
+
+### Buscar livro por Id (404 se não existir)
+GET {{host}}/api/livros/1
+Accept: application/json
+
+### Criar livro (201 Created)
+POST {{host}}/api/livros
+Content-Type: application/json
+
+{
+  "titulo": "Dom Casmurro",
+  "isbn": "978-85-359-0277-1",
+  "anoPublicacao": 1899,
+  "quantidadeEstoque": 10,
+  "autorId": 1
+}
+
+### Atualizar livro
+PUT {{host}}/api/livros/1
+Content-Type: application/json
+
+{
+  "titulo": "Dom Casmurro (Edição Comentada)",
+  "isbn": "978-85-359-0277-1",
+  "anoPublicacao": 1899,
+  "quantidadeEstoque": 25,
+  "autorId": 1
+}
+
+### Regra de negócio violada: estoque negativo (400 Bad Request)
+POST {{host}}/api/livros
+Content-Type: application/json
+
+{
+  "titulo": "Memórias Póstumas de Brás Cubas",
+  "isbn": "978-85-359-0000-1",
+  "anoPublicacao": 1881,
+  "quantidadeEstoque": -5,
+  "autorId": 1
+}
+
+### Regra de negócio violada: excluir autor com livros (400 Bad Request)
+DELETE {{host}}/api/autores/1
+
+### Excluir livro (204 No Content)
+DELETE {{host}}/api/livros/1
+
+### Excluir livro inexistente (404 Not Found)
+DELETE {{host}}/api/livros/9999
